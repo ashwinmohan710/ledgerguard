@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LedgerGuard</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>LedgerGuard</h1>
+      <p>A payment ledger that stays correct when things go wrong, and a board of the money that moved strangely.</p>
+    </header>
+    <section class="controls">
+      <button id="run">Send the transfers</button>
+      <button id="chaos" class="red">Send everything twice and kill a server</button>
+      <p id="step" role="status"></p>
+    </section>
+    <dl class="tally">
+      <div><dt>Recorded in the ledger</dt><dd id="applied">0</dd></div>
+      <div><dt>Repeat deliveries ignored</dt><dd id="repeats">0</dd></div>
+      <div><dt>Workers running</dt><dd id="workers">0</dd></div>
+      <div id="audit"><dt>Balances against the source file</dt><dd id="match">not checked</dd></div>
+    </dl>
+    <main>
+      <aside>
+        <h2>Case files</h2>
+        <p id="score"></p>
+        <ol id="queue"></ol>
+      </aside>
+      <section id="board" aria-live="polite">
+        <div id="note"></div>
+        <div id="pins"></div>
+      </section>
+    </main>
+    <footer>Transfers from IBM's synthetic anti money laundering data (CDLA Sharing 1.0). Nobody here is real.</footer>
+    <script src="app.js"></script>
+  </body>
+</html>
